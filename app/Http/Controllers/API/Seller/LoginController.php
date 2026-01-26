@@ -249,6 +249,7 @@ class LoginController extends Controller
 
     public function deleteAccountSeller(){
 
+        /** @var \App\Models\User $user */
         $user=auth()->user();
         if (app()->environment() == 'local' && $user->email == 'shop@readygrocery.com') {
             return $this->json('You can not delete the shop in demo mode!');
